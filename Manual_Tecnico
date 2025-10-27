@@ -1,0 +1,103 @@
+
+# Manual Técnico
+
+## Introducción
+
+Este documento proporciona una descripción técnica del proyecto, una aplicación basada en NestJS para gestionar y reportar incidentes. Cubre la estructura del proyecto, los módulos, los puntos finales de la API y otros detalles técnicos relevantes.
+
+## Estructura del Proyecto
+
+El proyecto sigue una estructura de proyecto estándar de NestJS:
+
+```
+.
+├── src
+│   ├── admin
+│   ├── auth
+│   ├── common
+│   ├── db
+│   ├── reports
+│   ├── users
+│   └── util
+├── test
+├── public
+│   └── uploads
+└── ... (archivos de configuración)
+```
+
+- **`src`**: Contiene el código fuente de la aplicación, organizado en módulos.
+- **`test`**: Contiene las pruebas de extremo a extremo.
+- **`public/uploads`**: Almacena los archivos subidos (imágenes y PDF) para los informes.
+
+## Módulos
+
+La aplicación se divide en los siguientes módulos:
+
+- **`AppModule`**: El módulo raíz de la aplicación.
+- **`DbModule`**: Gestiona la conexión a la base de datos.
+- **`UsersModule`**: Gestiona el registro de usuarios, la autenticación y la gestión de perfiles.
+- **`ReportsModule`**: Gestiona la creación, actualización y eliminación de informes.
+- **`PublicReportsModule`**: Proporciona puntos finales de cara al público para buscar y ver informes.
+- **`AdminModule`**: Proporciona funcionalidades administrativas para gestionar usuarios e informes.
+- **`AuthModule`**: Gestiona la autenticación y la gestión de tokens.
+
+## Puntos Finales de la API
+
+La aplicación expone los siguientes puntos finales de la API:
+
+### Autenticación
+
+- **`POST /auth/login`**: Autentifica a un usuario y devuelve un token JWT.
+- **`POST /auth/refresh`**: Refresca un token JWT.
+
+### Usuarios
+
+- **`POST /users`**: Registra un nuevo usuario.
+- **`GET /users/list`**: Devuelve una lista de todos los usuarios.
+- **`GET /users/me`**: Devuelve el perfil del usuario actualmente autenticado.
+- **`PUT /users/modify`**: Actualiza el perfil del usuario actualmente autenticado.
+
+### Informes
+
+- **`POST /reports`**: Crea un nuevo informe.
+- **`GET /reports`**: Devuelve una lista de informes creados by el usuario actualmente autenticado.
+- **`GET /reports/:id`**: Devuelve los detalles de un informe específico.
+- **`PATCH /reports/:id`**: Actualiza un informe específico.
+- **`DELETE /reports/:id`**: Elimina un informe específico.
+
+### Informes Públicos
+
+- **`GET /public/reports/search`**: Busca informes públicos.
+- **`GET /public/reports/domains`**: Devuelve una lista de los principales dominios.
+- **`GET /public/reports/feed`**: Devuelve un feed de informes públicos.
+
+### Administrador
+
+#### Informes
+- **`GET /admin/reports/incidents`**: Devuelve una lista de todos los incidentes.
+- **`PUT /admin/reports/incidents/:id/status`**: Establece el estado de un informe.
+- **`PUT /admin/reports/incidents/:id/publish`**: Publica o despublica un informe.
+- **`DELETE /admin/reports/incidents/:id`**: Elimina un informe.
+- **`GET /admin/reports/incidents-by-month`**: Devuelve el número de incidentes por mes.
+- **`GET /admin/reports/by-category`**: Devuelve el número de incidentes por categoría.
+- **`GET /admin/reports/by-status`**: Devuelve el número de incidentes por estado.
+- **`GET /admin/reports/publish-ratio`**: Devuelve la proporción de informes publicados frente a los no publicados.
+
+#### Usuarios
+- **`POST /admin/users`**: Crea un nuevo usuario administrador.
+- **`DELETE /admin/users/:id`**: Elimina un usuario.
+- **`GET /admin/users/list`**: Devuelve una lista de todos los usuarios.
+- **`GET /admin/users/:id`**: Devuelve los detalles de un usuario específico.
+- **`PUT /admin/users/:id`**: Actualiza un usuario.
+
+## Consideraciones de Seguridad
+
+- **Secreto JWT**: El secreto JWT está actualmente codificado en `app.module.ts`. Esto es un riesgo de seguridad y debería trasladarse a un archivo de configuración o a una variable de entorno.
+- **Subida de Archivos**: La aplicación permite la subida de archivos, lo que puede ser un riesgo de seguridad. La lógica de subida de archivos incluye la validación del tipo y el tamaño del archivo, pero es importante asegurarse de que los archivos subidos se escanean correctamente en busca de malware.
+
+## Primeros Pasos
+
+1. **Instalar dependencias**: `npm install`
+2. **Ejecutar la aplicación**: `npm run start:dev`
+3. **Documentación de la API**: La documentación de la API está disponible en `http://localhost:3000/docs`.
+
